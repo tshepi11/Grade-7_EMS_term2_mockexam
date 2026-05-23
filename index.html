@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 7 EMS — Term 2 Mock Exam</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fdfcf7;
+    --warm: #f4ead5;
+    --accent: #14637c;
+    --line: #d4c9a8;
+    --green: #2d6a4f;
+    --red: #c9472b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0; font-size: 1.8rem; letter-spacing: -0.3px; }
+  header .sub { font-style: italic; opacity: 0.85; margin-top: 6px; }
+  header .info {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .student-info {
+    background: var(--warm);
+    padding: 20px;
+    border-bottom: 2px solid var(--line);
+  }
+  .student-info .row {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .student-info label { font-weight: bold; min-width: 100px; }
+  .student-info input {
+    flex: 1; min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: white;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  .instructions {
+    background: #fff3e0;
+    border: 1px dashed var(--red);
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin-bottom: 32px;
+  }
+  .instructions h2 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: var(--red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .instructions ul { margin: 6px 0; padding-left: 20px; }
+  .instructions li { margin: 4px 0; }
+  .section {
+    margin: 40px 0;
+    border-top: 2px solid var(--line);
+    padding-top: 24px;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .section h2 { margin: 0; color: var(--accent); font-size: 1.4rem; }
+  .section-marks {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+  .question {
+    margin: 20px 0;
+    padding: 14px 18px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: bold; color: var(--ink); }
+  .q-marks { font-size: 0.85rem; color: #777; font-style: italic; }
+  .q-text { margin: 8px 0 12px; }
+  textarea, input.answer-box {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    background: #fafaf3;
+    resize: vertical;
+  }
+  textarea { min-height: 70px; }
+  textarea.long { min-height: 160px; }
+  textarea:focus, input.answer-box:focus {
+    outline: none;
+    border-color: var(--green);
+    background: white;
+  }
+  .mc-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .mc-options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #fafaf3;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    min-height: 44px;
+  }
+  .mc-options label:hover { background: white; border-color: var(--green); }
+  .mc-options input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+  }
+  .case-study {
+    background: #f5f9fb;
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 16px 0;
+  }
+  .case-study h4 {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-style: italic;
+  }
+  .case-study p { margin: 6px 0; font-size: 0.95rem; }
+  .matching-pairs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .matching-pairs > div {
+    padding: 10px;
+    background: #fafaf3;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .submit-bar {
+    margin-top: 40px;
+    padding: 20px;
+    background: var(--warm);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .submit-bar p { margin: 8px 0; }
+  .submit-bar button {
+    background: var(--green);
+    color: white;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .submit-bar button:hover { background: #1e4d3a; }
+  .result-box {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 6px;
+    background: white;
+    border: 2px solid var(--green);
+  }
+  .result-box.show { display: block; }
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #888;
+    font-style: italic;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 768px) {
+    body { font-size: 16px; }
+    header h1 { font-size: 1.5rem; }
+    .matching-pairs { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grade 7 EMS</h1>
+  <div class="sub">Term 2 Mock Exam · 2026</div>
+  <div class="info">
+    <span>Duration: 90 minutes</span>
+    <span>Total: 60 marks</span>
+    <span>4 Sections</span>
+  </div>
+</header>
+
+<div class="student-info">
+  <div class="row">
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Your name">
+  </div>
+  <div class="row">
+    <label for="date">Date:</label>
+    <input type="text" id="date" placeholder="DD / MM / 2026">
+  </div>
+</div>
+
+<main>
+
+  <div class="instructions">
+    <h2>Instructions</h2>
+    <ul>
+      <li>Read each question carefully before answering.</li>
+      <li>For multiple choice (Section A), choose ONE option.</li>
+      <li>For short answer questions, use full sentences where appropriate.</li>
+      <li>Show your working for ALL calculations — you can get marks for the steps even if the final answer is wrong.</li>
+      <li>Pay attention to the marks for each question.</li>
+      <li>When you're done, tap the green button at the bottom to save.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION A: MULTIPLE CHOICE -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Section A &mdash; Multiple Choice &amp; Matching</h2>
+      <span class="section-marks">15 marks</span>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A1.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">Which of these is a NEED?</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a1" value="a"> A. A new gaming console</label>
+        <label><input type="radio" name="a1" value="b"> B. Designer sneakers</label>
+        <label><input type="radio" name="a1" value="c"> C. Food and water</label>
+        <label><input type="radio" name="a1" value="d"> D. A holiday at the coast</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A2.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">A teacher who is paid R15,000 every month receives a:</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a2" value="a"> A. Wage</label>
+        <label><input type="radio" name="a2" value="b"> B. Salary</label>
+        <label><input type="radio" name="a2" value="c"> C. Commission</label>
+        <label><input type="radio" name="a2" value="d"> D. Grant</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A3.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">Which of the following is a SERVICE?</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a3" value="a"> A. A loaf of bread</label>
+        <label><input type="radio" name="a3" value="b"> B. A cellphone</label>
+        <label><input type="radio" name="a3" value="c"> C. A haircut at the salon</label>
+        <label><input type="radio" name="a3" value="d"> D. A pair of shoes</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A4.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">When income is GREATER than expenditure, the result is a:</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a4" value="a"> A. Deficit</label>
+        <label><input type="radio" name="a4" value="b"> B. Loss</label>
+        <label><input type="radio" name="a4" value="c"> C. Surplus</label>
+        <label><input type="radio" name="a4" value="d"> D. Tax</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A5.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">Gold mining belongs to which sector of the economy?</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a5" value="a"> A. Primary</label>
+        <label><input type="radio" name="a5" value="b"> B. Secondary</label>
+        <label><input type="radio" name="a5" value="c"> C. Tertiary</label>
+        <label><input type="radio" name="a5" value="d"> D. Quaternary</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A6.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">Which of the following is a FIXED expense?</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a6" value="a"> A. Petrol</label>
+        <label><input type="radio" name="a6" value="b"> B. Electricity</label>
+        <label><input type="radio" name="a6" value="c"> C. Monthly rent</label>
+        <label><input type="radio" name="a6" value="d"> D. Groceries</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A7.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">Which type of bank account is BEST for everyday spending?</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a7" value="a"> A. Fixed deposit</label>
+        <label><input type="radio" name="a7" value="b"> B. Cheque / current account</label>
+        <label><input type="radio" name="a7" value="c"> C. Savings account</label>
+        <label><input type="radio" name="a7" value="d"> D. Investment account</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A8.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">A person who starts a business to fill a need and takes a financial risk is a:</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a8" value="a"> A. Consumer</label>
+        <label><input type="radio" name="a8" value="b"> B. Employee</label>
+        <label><input type="radio" name="a8" value="c"> C. Entrepreneur</label>
+        <label><input type="radio" name="a8" value="d"> D. Banker</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A9.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">Which is NOT a function of the South African Reserve Bank (SARB)?</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a9" value="a"> A. Printing banknotes</label>
+        <label><input type="radio" name="a9" value="b"> B. Minting coins</label>
+        <label><input type="radio" name="a9" value="c"> C. Selling groceries</label>
+        <label><input type="radio" name="a9" value="d"> D. Controlling the country's money</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A10.</span><span class="q-marks">(1)</span></div>
+      <div class="q-text">A spaza shop is an example of:</div>
+      <div class="mc-options">
+        <label><input type="radio" name="a10" value="a"> A. A multinational company</label>
+        <label><input type="radio" name="a10" value="b"> B. A small business / SMME</label>
+        <label><input type="radio" name="a10" value="c"> C. A government department</label>
+        <label><input type="radio" name="a10" value="d"> D. A non-profit organisation</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">A11.</span><span class="q-marks">(5)</span></div>
+      <div class="q-text">MATCHING: Match each TERM (Column A) to its correct DEFINITION (Column B). Write your answers as "1=___, 2=___, etc." in the box below.</div>
+      <div class="matching-pairs">
+        <div><strong>Column A</strong><br>
+          1. Interest<br>
+          2. Profit<br>
+          3. Capital<br>
+          4. Budget<br>
+          5. Receipt
+        </div>
+        <div><strong>Column B</strong><br>
+          A. Proof of payment for a transaction<br>
+          B. Money the bank pays you for saving with them<br>
+          C. A written plan for income and expenses<br>
+          D. The money needed to start a business<br>
+          E. The money left after a business pays all costs
+        </div>
+      </div>
+      <input type="text" class="answer-box" name="a11" placeholder="e.g. 1=B, 2=E, 3=D, 4=C, 5=A">
+    </div>
+  </section>
+
+  <!-- SECTION B: SHORT ANSWER -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Section B &mdash; Short Answer / Definitions</h2>
+      <span class="section-marks">15 marks</span>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">B1.</span><span class="q-marks">(2)</span></div>
+      <div class="q-text">Define the term "barter" and explain ONE problem with the barter system.</div>
+      <textarea name="b1" placeholder="Definition + one problem..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">B2.</span><span class="q-marks">(2)</span></div>
+      <div class="q-text">Give TWO differences between a WAGE and a SALARY.</div>
+      <textarea name="b2" placeholder="Two clear differences..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">B3.</span><span class="q-marks">(2)</span></div>
+      <div class="q-text">List the FOUR functions of money.</div>
+      <textarea name="b3" placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">B4.</span><span class="q-marks">(3)</span></div>
+      <div class="q-text">Name THREE roles that GOVERNMENT plays in the economy.</div>
+      <textarea name="b4" placeholder="Three distinct roles..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">B5.</span><span class="q-marks">(3)</span></div>
+      <div class="q-text">Explain the DIFFERENCE between a NEED and a WANT. Give one example of each.</div>
+      <textarea name="b5" placeholder="Definitions + examples..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">B6.</span><span class="q-marks">(3)</span></div>
+      <div class="q-text">List THREE characteristics of a successful entrepreneur and briefly explain WHY each is important.</div>
+      <textarea name="b6" placeholder="Three characteristics + why each matters..."></textarea>
+    </div>
+  </section>
+
+  <!-- SECTION C: CALCULATIONS -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Section C &mdash; Calculations</h2>
+      <span class="section-marks">15 marks</span>
+    </div>
+    <p style="font-style: italic; color: #666; margin: 0 0 16px;">Show your working. You can earn marks for the working even if your final answer is wrong.</p>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">C1.</span><span class="q-marks">(4)</span></div>
+      <div class="q-text">The Mokoena family has the following income and expenses for May 2026:
+        <br><br>
+        <strong>Income:</strong> Salary R12,500 · Wages R4,200 · Child support grant R1,060
+        <br>
+        <strong>Expenses:</strong> Rent R5,500 · Food R4,800 · Transport R1,800 · Electricity R900 · School fees R1,200 · Airtime R500
+        <br><br>
+        Calculate:<br>
+        (a) Total income<br>
+        (b) Total expenses<br>
+        (c) Surplus or deficit (state which)
+      </div>
+      <textarea class="long" name="c1" placeholder="Show your working:&#10;&#10;(a) Total income = ...&#10;(b) Total expenses = ...&#10;(c) Surplus / Deficit = ..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">C2.</span><span class="q-marks">(3)</span></div>
+      <div class="q-text">Bongi's Bakery sold R8,500 worth of bread and cakes in April. Her expenses (flour, sugar, electricity, wages) totalled R5,200. Calculate her PROFIT for April.</div>
+      <textarea name="c2" placeholder="Show your working..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">C3.</span><span class="q-marks">(4)</span></div>
+      <div class="q-text">Lebo earns R400 pocket money per month. She wants to use the 50/30/20 rule. Calculate:<br>
+      (a) How much should go to NEEDS?<br>
+      (b) How much should go to WANTS?<br>
+      (c) How much should go to SAVINGS?<br>
+      (d) After 6 months, how much will Lebo have saved?</div>
+      <textarea class="long" name="c3" placeholder="(a) Needs = 50% of R400 = ...&#10;(b) Wants = ...&#10;(c) Savings = ...&#10;(d) After 6 months = ..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">C4.</span><span class="q-marks">(4)</span></div>
+      <div class="q-text">Sipho saves R500 in a bank account that pays 6% interest per year. Calculate:<br>
+      (a) How much interest he earns in ONE year.<br>
+      (b) How much he has after one year (in total).<br>
+      (c) If he leaves it for another year (interest also earns interest), how much interest is paid in year 2? (Round to nearest rand.)<br>
+      (d) What is the total after 2 years?</div>
+      <textarea class="long" name="c4" placeholder="(a) Year 1 interest = 6% of R500 = ...&#10;(b) Total after year 1 = ...&#10;(c) Year 2 interest = 6% of (b) = ...&#10;(d) Total after year 2 = ..."></textarea>
+    </div>
+  </section>
+
+  <!-- SECTION D: APPLICATION / CASE STUDY -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Section D &mdash; Application / Case Study</h2>
+      <span class="section-marks">15 marks</span>
+    </div>
+
+    <div class="case-study">
+      <h4>Case Study: Themba's Vetkoek Business</h4>
+      <p>Themba is 14 years old and lives in Tembisa. He notices that there's no place near his home where workers can buy a quick breakfast on their way to the taxi rank. He decides to start selling vetkoek and mince every morning from 5:30am to 7:30am at the corner near the rank.</p>
+      <p>He uses R200 from his savings to buy the first batch of flour, oil, and mince. On his first day, he sells 40 vetkoek at R8 each. His ingredients cost him R150. He also pays R10 to the security guard who watches his stall while he serves customers.</p>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">D1.</span><span class="q-marks">(2)</span></div>
+      <div class="q-text">What NEED did Themba identify in his community? (Answer in a full sentence.)</div>
+      <textarea name="d1" placeholder="The need Themba identified was..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">D2.</span><span class="q-marks">(3)</span></div>
+      <div class="q-text">Calculate Themba's PROFIT on his first day. Show your working clearly.</div>
+      <textarea name="d2" placeholder="Sales: ___&#10;Expenses: ___&#10;Profit: ___"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">D3.</span><span class="q-marks">(2)</span></div>
+      <div class="q-text">Is the R200 Themba used at the start his INCOME or his CAPITAL? Explain your answer.</div>
+      <textarea name="d3" placeholder="It is his ___ because..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">D4.</span><span class="q-marks">(3)</span></div>
+      <div class="q-text">Name THREE entrepreneur characteristics that Themba shows. Justify each with evidence from the case study.</div>
+      <textarea class="long" name="d4" placeholder="1. ___ — because...&#10;2. ___ — because...&#10;3. ___ — because..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-head"><span class="q-num">D5.</span><span class="q-marks">(5)</span></div>
+      <div class="q-text">Suggest TWO ways Themba could GROW his business in the next 6 months. For each suggestion, briefly explain what he would need to do and what the benefit would be.</div>
+      <textarea class="long" name="d5" placeholder="Suggestion 1: ___&#10;What he would need to do: ___&#10;Benefit: ___&#10;&#10;Suggestion 2: ___&#10;What he would need to do: ___&#10;Benefit: ___"></textarea>
+    </div>
+  </section>
+
+  <div class="submit-bar">
+    <p><strong>Finished?</strong> Tap below to save all your answers to a file.</p>
+    <p style="font-size: 0.9rem; color: #666;">Your answers will be downloaded so you can compare them to the memo.</p>
+    <button onclick="downloadAnswers()">📥 Save my answers</button>
+    <div class="result-box" id="result-box">
+      <p><strong>✓ Answers saved!</strong> Check your downloads folder.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Real economic understanding starts with curiosity. Keep going. 💛
+</footer>
+
+<script>
+function downloadAnswers() {
+  const name = document.getElementById('name').value || 'Student';
+  const date = document.getElementById('date').value || new Date().toLocaleDateString();
+  let txt = `GRADE 7 EMS MOCK EXAM — TERM 2\n`;
+  txt += `==============================\n`;
+  txt += `Name: ${name}\nDate: ${date}\n`;
+  txt += `==============================\n\n`;
+
+  txt += `SECTION A — MULTIPLE CHOICE & MATCHING\n\n`;
+  for (let i = 1; i <= 10; i++) {
+    const r = document.querySelector(`input[name="a${i}"]:checked`);
+    txt += `A${i}: ${r ? r.value.toUpperCase() : '(no answer)'}\n`;
+  }
+  const a11 = document.querySelector('input[name="a11"]');
+  txt += `A11 (matching): ${a11 ? (a11.value || '(no answer)') : ''}\n\n`;
+
+  txt += `SECTION B — SHORT ANSWER\n\n`;
+  for (let i = 1; i <= 6; i++) {
+    const v = document.querySelector(`textarea[name="b${i}"]`);
+    if (v) txt += `B${i}.\n${v.value || '(no answer)'}\n\n`;
+  }
+
+  txt += `SECTION C — CALCULATIONS\n\n`;
+  for (let i = 1; i <= 4; i++) {
+    const v = document.querySelector(`textarea[name="c${i}"]`);
+    if (v) txt += `C${i}.\n${v.value || '(no answer)'}\n\n`;
+  }
+
+  txt += `SECTION D — APPLICATION / CASE STUDY\n\n`;
+  for (let i = 1; i <= 5; i++) {
+    const v = document.querySelector(`textarea[name="d${i}"]`);
+    if (v) txt += `D${i}.\n${v.value || '(no answer)'}\n\n`;
+  }
+
+  const blob = new Blob([txt], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `EMS_Mock_Exam_${name.replace(/\s+/g,'_')}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  document.getElementById('result-box').classList.add('show');
+}
+</script>
+
+</body>
+</html>
